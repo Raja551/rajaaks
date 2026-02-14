@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-deployment-1
+  labels:
+    app: raja1
+spec:
+  selector:
+    matchLabels:
+      app: raja1
+  template:
+    metadata:
+      labels:
+        app: raja1
+    spec:
+      containers:
+      - name: raja-container
+        image: rajac.azurecr.io/image1/v1:latest
+        ports:
+        - containerPort: 90
